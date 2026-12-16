@@ -3,19 +3,15 @@
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-  <title>Kit de Survie du Coach - Équipe Théo</title>
-  <link rel="preconnect" href="https://fonts.googleapis.com">
-  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-  <link href="https://fonts.googleapis.com/css2?family=Fredoka:wght@500;600;700&family=Nunito:wght@600;700;800&display=swap" rel="stylesheet">
+  <title>Kit de survie du coach de volley</title>
   <style>
     :root {
-      --bleu-roi: #1d4ed8;
-      --bleu-nuit: #0f172a;
-      --jaune-volley: #facc15;
-      --orange-smash: #f97316;
-      --rose-fun: #ec4899;
-      --menthe: #10b981;
-      --creme: #fffbeb;
+      --bleu: #12355b;
+      --jaune: #ffb703;
+      --corail: #fb5607;
+      --fond: #f8fafc;
+      --texte: #1e293b;
+      --bord: #cbd5e1;
     }
 
     * {
@@ -25,238 +21,170 @@
     }
 
     body {
-      font-family: "Nunito", sans-serif;
-      background-color: #dbeafe;
-      color: var(--bleu-nuit);
-      padding: 24px 16px;
+      font-family: "Segoe UI", Roboto, Helvetica, Arial, sans-serif;
+      background: #e2e8f0;
+      color: var(--texte);
+      padding: 24px;
       display: flex;
       justify-content: center;
-      min-height: 100vh;
     }
 
-    .affiche {
+    .fiche {
       width: 100%;
-      max-width: 740px;
-      background: #ffffff;
-      border: 4px solid var(--bleu-nuit);
-      border-radius: 24px;
-      box-shadow: 10px 10px 0px var(--bleu-nuit);
+      max-width: 680px;
+      background: var(--fond);
+      border: 3px solid var(--bleu);
+      border-radius: 18px;
       overflow: hidden;
-      height: fit-content;
+      box-shadow: 0 12px 30px rgba(18, 53, 91, 0.15);
     }
 
     .header {
-      background: linear-gradient(125deg, var(--bleu-roi) 0%, #2563eb 60%, var(--orange-smash) 100%);
+      background: linear-gradient(135deg, var(--bleu), #1d4ed8);
       color: #ffffff;
-      padding: 26px 28px;
-      border-bottom: 4px solid var(--bleu-nuit);
+      padding: 22px 26px;
+      border-bottom: 5px solid var(--jaune);
     }
 
-    .sticker-top {
+    .badge {
       display: inline-block;
-      background: var(--jaune-volley);
-      color: var(--bleu-nuit);
-      font-family: "Fredoka", sans-serif;
-      font-weight: 700;
-      font-size: 0.82rem;
+      background: var(--jaune);
+      color: var(--bleu);
+      font-weight: 800;
+      font-size: 0.78rem;
       text-transform: uppercase;
-      padding: 5px 14px;
-      border: 2.5px solid var(--bleu-nuit);
+      letter-spacing: 0.08em;
+      padding: 4px 12px;
       border-radius: 999px;
-      box-shadow: 3px 3px 0px var(--bleu-nuit);
-      transform: rotate(-2deg);
-      margin-bottom: 10px;
+      margin-bottom: 8px;
     }
 
     h1 {
-      font-family: "Fredoka", sans-serif;
-      font-size: 2rem;
-      line-height: 1.1;
-      text-shadow: 3px 3px 0px var(--bleu-nuit);
+      font-size: 1.7rem;
+      line-height: 1.2;
     }
 
     .sous-titre {
-      margin-top: 8px;
-      font-size: 0.96rem;
-      font-weight: 700;
-      background: rgba(15, 23, 42, 0.28);
-      padding: 6px 12px;
-      border-radius: 10px;
-      display: inline-block;
+      margin-top: 6px;
+      font-size: 0.95rem;
+      opacity: 0.95;
     }
 
     .contenu {
-      padding: 24px 28px;
+      padding: 22px 26px;
       display: grid;
-      gap: 22px;
+      gap: 18px;
     }
 
-    .titre-section {
-      font-family: "Fredoka", sans-serif;
-      font-size: 1.2rem;
-      color: var(--bleu-nuit);
-      display: inline-flex;
-      align-items: center;
-      gap: 8px;
-      background: var(--jaune-volley);
-      padding: 5px 16px;
-      border: 3px solid var(--bleu-nuit);
-      border-radius: 12px;
-      box-shadow: 4px 4px 0px var(--bleu-nuit);
-      margin-bottom: 14px;
+    .section-titre {
+      font-size: 1rem;
+      font-weight: 800;
+      color: var(--bleu);
+      text-transform: uppercase;
+      letter-spacing: 0.04em;
+      margin-bottom: 10px;
+      border-left: 4px solid var(--corail);
+      padding-left: 10px;
     }
 
-    .grille-kit {
+    .grille-items {
       display: grid;
-      grid-template-columns: repeat(auto-fit, minmax(280px, 1fr));
-      gap: 14px;
-    }
-
-    .carte-objet {
-      background: var(--creme);
-      border: 3px solid var(--bleu-nuit);
-      border-radius: 16px;
-      padding: 14px;
-      box-shadow: 4px 4px 0px var(--bleu-nuit);
-      display: flex;
-      align-items: center;
+      grid-template-columns: repeat(auto-fit, minmax(260px, 1fr));
       gap: 12px;
     }
 
-    .carte-objet:nth-child(even) {
-      background: #eff6ff;
-    }
-
-    .icone-objet {
-      font-size: 2rem;
-      width: 54px;
-      height: 54px;
-      display: grid;
-      place-items: center;
+    .carte {
       background: #ffffff;
-      border: 2.5px solid var(--bleu-nuit);
-      border-radius: 12px;
-      flex-shrink: 0;
-    }
-
-    .carte-objet h3 {
-      font-family: "Fredoka", sans-serif;
-      font-size: 1.02rem;
-      color: var(--bleu-roi);
-      margin-bottom: 3px;
-    }
-
-    .carte-objet p {
-      font-size: 0.87rem;
-      line-height: 1.35;
-      color: #334155;
-      font-weight: 600;
-    }
-
-    .zone-souvenir {
-      display: grid;
-      grid-template-columns: 1.15fr 0.85fr;
-      gap: 18px;
-      align-items: center;
-    }
-
-    @media (max-width: 620px) {
-      .zone-souvenir {
-        grid-template-columns: 1fr;
-      }
-    }
-
-    .polaroid {
-      background: #ffffff;
-      padding: 10px 10px 14px 10px;
-      border: 3px solid var(--bleu-nuit);
+      border: 2px solid var(--bord);
       border-radius: 14px;
-      box-shadow: 6px 6px 0px var(--orange-smash);
-      transform: rotate(-1.5deg);
+      padding: 12px 14px;
     }
 
-    .polaroid img {
-      width: 100%;
-      max-height: 240px;
-      object-fit: cover;
-      border-radius: 8px;
-      border: 2px solid var(--bleu-nuit);
+    .carte:nth-child(1) { border-color: #fbbf24; background: #fffbeb; }
+    .carte:nth-child(2) { border-color: #60a5fa; background: #eff6ff; }
+    .carte:nth-child(3) { border-color: #f97316; background: #fff7ed; }
+    .carte:nth-child(4) { border-color: #34d399; background: #ecfdf5; }
+
+    .carte strong {
       display: block;
-      background: #f1f5f9;
+      color: var(--bleu);
+      font-size: 0.98rem;
+      margin-bottom: 4px;
     }
 
-    .polaroid figcaption {
-      font-family: "Fredoka", sans-serif;
+    .carte p {
+      font-size: 0.88rem;
+      line-height: 1.4;
+      color: #334155;
+    }
+
+    .photo-equipe {
+      background: #ffffff;
+      border: 2px solid var(--bleu);
+      border-radius: 14px;
+      padding: 12px;
       text-align: center;
-      font-size: 0.9rem;
-      margin-top: 8px;
-      color: var(--bleu-nuit);
     }
 
-    .regles-banc {
-      background: #ecfdf5;
-      border: 3px solid var(--bleu-nuit);
-      border-radius: 16px;
-      padding: 14px 16px;
-      box-shadow: 4px 4px 0px var(--menthe);
-    }
-
-    .regles-banc h3 {
-      font-family: "Fredoka", sans-serif;
-      font-size: 1.05rem;
+    .photo-equipe img {
+      width: 100%;
+      max-height: 260px;
+      object-fit: cover;
+      border-radius: 10px;
+      display: block;
       margin-bottom: 8px;
-      color: #065f46;
     }
 
-    .regles-banc ul {
+    .photo-equipe figcaption {
+      font-size: 0.9rem;
+      font-weight: 700;
+      color: var(--bleu);
+    }
+
+    .liste-conseils {
       list-style: none;
       display: grid;
       gap: 8px;
+      background: #ffffff;
+      border: 1px solid var(--bord);
+      border-radius: 12px;
+      padding: 14px 16px;
     }
 
-    .regles-banc li {
-      font-size: 0.88rem;
-      font-weight: 700;
-      line-height: 1.35;
-      padding-left: 24px;
+    .liste-conseils li {
+      font-size: 0.92rem;
+      line-height: 1.4;
+      padding-left: 22px;
       position: relative;
     }
 
-    .regles-banc li::before {
+    .liste-conseils li::before {
       content: "🏐";
       position: absolute;
       left: 0;
       top: 0;
+      font-size: 0.85rem;
     }
 
-    .alerte-rouge {
-      background: #fff1f2;
-      border: 3px dashed var(--rose-fun);
-      border-radius: 16px;
-      padding: 14px 18px;
-      display: flex;
-      align-items: center;
-      gap: 14px;
-    }
-
-    .alerte-icone {
-      font-size: 2rem;
-      flex-shrink: 0;
-    }
-
-    .alerte-rouge p {
+    .encadre-urgence {
+      background: #fff7ed;
+      border: 2px dashed var(--corail);
+      border-radius: 12px;
+      padding: 14px 16px;
       font-size: 0.9rem;
-      font-weight: 700;
-      line-height: 1.4;
-      color: #881337;
+      line-height: 1.45;
+    }
+
+    .encadre-urgence strong {
+      color: var(--corail);
     }
 
     .footer {
-      background: var(--bleu-nuit);
+      background: var(--bleu);
+      padding: 12px 26px;
+      font-size: 0.85rem;
+      font-weight: 600;
       color: #ffffff;
-      padding: 14px 28px;
-      font-family: "Fredoka", sans-serif;
-      font-size: 0.88rem;
       display: flex;
       justify-content: space-between;
       flex-wrap: wrap;
@@ -264,7 +192,7 @@
     }
 
     .footer span {
-      color: var(--jaune-volley);
+      color: var(--jaune);
     }
 
     @media print {
@@ -272,86 +200,67 @@
         background: #ffffff;
         padding: 0;
       }
-      .affiche {
+      .fiche {
         box-shadow: none;
         max-width: 100%;
+        border-radius: 10px;
       }
     }
   </style>
 </head>
 <body>
-  <article class="affiche">
+  <article class="fiche">
     <header class="header">
-      <span class="sticker-top">⚡ Édition Limitée • Banc de Touche</span>
-      <h1>KIT DE SURVIE DU COACH</h1>
-      <p class="sous-titre">À dégainer en cas de 5ᵉ set à 14-14 ou d'arbitre myope !</p>
+      <span class="badge">⚡ Protocole d'urgence au bord du terrain</span>
+      <h1>Kit de survie du coach de volley</h1>
+      <p class="sous-titre">À ouvrir en cas de 5ᵉ set serré, de réception flottante ou d'arbitrage « créatif ».</p>
     </header>
 
     <main class="contenu">
       <section>
-        <h2 class="titre-section">🎒 Dans ta trousse d'urgence</h2>
-        <div class="grille-kit">
-          <div class="carte-objet">
-            <div class="icone-objet">🍬</div>
-            <div>
-              <h3>Carburant anti-nerfs</h3>
-              <p>1 bonbon obligatoire après chaque service dans le filet.</p>
-            </div>
+        <h2 class="section-titre">Mode d'emploi du contenu</h2>
+        <div class="grille-items">
+          <div class="carte">
+            <strong>🍬 Sucres rapides / Bonbons</strong>
+            <p>À consommer quand l'équipe rate trois services d'affilée dans le filet.</p>
           </div>
-
-          <div class="carte-objet">
-            <div class="icone-objet">💊</div>
-            <div>
-              <h3>Pilule « Zen Attitude »</h3>
-              <p>À prendre quand l'équipe oublie qui est au poste 3 sur la rotation.</p>
-            </div>
+          <div class="carte">
+            <strong>💊 Doliprane / Anti-stress</strong>
+            <p>En cas de double faute de rotation ou d'oubli de temps mort au 24-23.</p>
           </div>
-
-          <div class="carte-objet">
-            <div class="icone-objet">🟨</div>
-            <div>
-              <h3>Carton jaune perso</h3>
-              <p>À te mettre toi-même si tu cries « JOUUUUE ! » trop fort.</p>
-            </div>
+          <div class="carte">
+            <strong>🟨 Carton jaune symbolique</strong>
+            <p>À brandir uniquement envers toi-même quand tu cries « JOUUUUE ! » trop fort.</p>
           </div>
-
-          <div class="carte-objet">
-            <div class="icone-objet">🩹</div>
-            <div>
-              <h3>Strap & Réconfort</h3>
-              <p>Pour les doigts retournés au bloc... ou pour réparer ton moral.</p>
-            </div>
+          <div class="carte">
+            <strong>🩹 Pansement / Strap</strong>
+            <p>Pour les ampoules des joueurs... ou pour réparer ton moral après un block-out.</p>
           </div>
         </div>
       </section>
 
-      <section class="zone-souvenir">
-        <figure class="polaroid">
-          <img src="equipetheo.jpeg" alt="Photo de l'équipe de Théo" />
-          <figcaption>L'équipe de Théo — toujours là même en 5ᵉ set ❤️</figcaption>
-        </figure>
+      <figure class="photo-equipe">
+        <img src="equipetheo.jpeg" alt="Photo de l'équipe" />
+        <figcaption>La Dream Team — toujours derrière toi même au 5ᵉ set ❤️</figcaption>
+      </figure>
 
-        <div class="regles-banc">
-          <h3>📋 Les 3 commandements du banc</h3>
-          <ul>
-            <li>Respirer 3 secondes avant de demander un temps mort.</li>
-            <li>Toujours croire à la remontada, même à 18-24.</li>
-            <li>Se rappeler que c'est nous ton équipe préférée !</li>
-          </ul>
-        </div>
+      <section>
+        <h2 class="section-titre">Règles d'or du coaching</h2>
+        <ul class="liste-conseils">
+          <li><strong>Respirer avant le temps mort :</strong> 3 secondes pour calmer le rythme cardiaque avant de parler.</li>
+          <li><strong>Garder une consigne simple :</strong> « Passe haute, zone 4 » vaut mieux qu'un discours de deux minutes.</li>
+          <li><strong>Célébrer les belles défenses :</strong> même si le point est perdu, l'énergie se construit là.</li>
+        </ul>
       </section>
 
-      <section class="alerte-rouge">
-        <div class="alerte-icone">🚨</div>
-        <p>
-          <strong>ALERTE ROUGE :</strong> Si plus rien ne marche, souris, tape dans tes mains et crie « ON LÂCHE RIEN ! ».
-        </p>
+      <section class="encadre-urgence">
+        <strong>🚨 En cas de panne sèche totale :</strong> Rappelle-toi que même les plus grands coachs ont déjà confondu le poste 2 et le poste 4. Souffle, souris, et relance l'équipe !
       </section>
     </main>
 
     <footer class="footer">
-      <div>Équipe : <span>Équipe Théo</span></div>
-      <div>Saison : <span>2026-2027</span></div>
+      <span>Équipe : Équipe Théo</span>
+      <span>Saison : 2026-2027</span>
     </footer>
   </article>
 </body>
