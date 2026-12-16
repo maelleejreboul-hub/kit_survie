@@ -1,8 +1,230 @@
-{
-	"folders": [
-		{
-			"path": "."
-		}
-	],
-	"settings": {}
-}
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Kit de survie du coach de volley</title>
+  <style>
+    :root {
+      --bleu: #12355b;
+      --jaune: #ffb703;
+      --corail: #fb5607;
+      --fond: #f8fafc;
+      --texte: #1e293b;
+      --bord: #cbd5e1;
+    }
+
+    * {
+      box-sizing: border-box;
+      margin: 0;
+      padding: 0;
+    }
+
+    body {
+      font-family: "Segoe UI", Roboto, Helvetica, Arial, sans-serif;
+      background: #e2e8f0;
+      color: var(--texte);
+      padding: 24px;
+      display: flex;
+      justify-content: center;
+    }
+
+    .fiche {
+      width: 100%;
+      max-width: 680px;
+      background: var(--fond);
+      border: 3px solid var(--bleu);
+      border-radius: 16px;
+      overflow: hidden;
+      box-shadow: 0 12px 30px rgba(18, 53, 91, 0.15);
+    }
+
+    .header {
+      background: linear-gradient(135deg, var(--bleu), #1d4ed8);
+      color: #ffffff;
+      padding: 22px 26px;
+      border-bottom: 5px solid var(--jaune);
+    }
+
+    .badge {
+      display: inline-block;
+      background: var(--jaune);
+      color: var(--bleu);
+      font-weight: 800;
+      font-size: 0.75rem;
+      text-transform: uppercase;
+      letter-spacing: 0.08em;
+      padding: 4px 10px;
+      border-radius: 999px;
+      margin-bottom: 8px;
+    }
+
+    h1 {
+      font-size: 1.65rem;
+      line-height: 1.2;
+    }
+
+    .sous-titre {
+      margin-top: 6px;
+      font-size: 0.95rem;
+      opacity: 0.9;
+    }
+
+    .contenu {
+      padding: 22px 26px;
+      display: grid;
+      gap: 18px;
+    }
+
+    .section-titre {
+      font-size: 1rem;
+      font-weight: 700;
+      color: var(--bleu);
+      text-transform: uppercase;
+      letter-spacing: 0.04em;
+      margin-bottom: 10px;
+      border-left: 4px solid var(--corail);
+      padding-left: 10px;
+    }
+
+    .grille-items {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(260px, 1fr));
+      gap: 12px;
+    }
+
+    .carte {
+      background: #ffffff;
+      border: 1px solid var(--bord);
+      border-radius: 12px;
+      padding: 12px 14px;
+    }
+
+    .carte strong {
+      display: block;
+      color: var(--bleu);
+      font-size: 0.98rem;
+      margin-bottom: 4px;
+    }
+
+    .carte p {
+      font-size: 0.88rem;
+      line-height: 1.4;
+      color: #475569;
+    }
+
+    .liste-conseils {
+      list-style: none;
+      display: grid;
+      gap: 8px;
+      background: #ffffff;
+      border: 1px solid var(--bord);
+      border-radius: 12px;
+      padding: 14px 16px;
+    }
+
+    .liste-conseils li {
+      font-size: 0.92rem;
+      line-height: 1.4;
+      padding-left: 20px;
+      position: relative;
+    }
+
+    .liste-conseils li::before {
+      content: "🏐";
+      position: absolute;
+      left: 0;
+      top: 0;
+      font-size: 0.85rem;
+    }
+
+    .encadre-urgence {
+      background: #fff7ed;
+      border: 2px dashed var(--corail);
+      border-radius: 12px;
+      padding: 14px 16px;
+      font-size: 0.9rem;
+      line-height: 1.45;
+    }
+
+    .encadre-urgence strong {
+      color: var(--corail);
+    }
+
+    .footer {
+      background: #eef2f6;
+      padding: 12px 26px;
+      font-size: 0.82rem;
+      color: #64748b;
+      display: flex;
+      justify-content: space-between;
+      flex-wrap: wrap;
+      gap: 8px;
+      border-top: 1px solid var(--bord);
+    }
+
+    @media print {
+      body {
+        background: #ffffff;
+        padding: 0;
+      }
+      .fiche {
+        box-shadow: none;
+        max-width: 100%;
+        border-radius: 10px;
+      }
+    }
+  </style>
+</head>
+<body>
+  <article class="fiche">
+    <header class="header">
+      <span class="badge">Protocole d'urgence au bord du terrain</span>
+      <h1>Kit de survie du coach de volley</h1>
+      <p class="sous-titre">À ouvrir en cas de 5ᵉ set serré, de réception flottante ou d'arbitrage « créatif ».</p>
+    </header>
+
+    <main class="contenu">
+      <section>
+        <h2 class="section-titre">Mode d'emploi du contenu</h2>
+        <div class="grille-items">
+          <div class="carte">
+            <strong>🍬 Sucres rapides / Bonbons</strong>
+            <p>À consommer quand l'équipe rate trois services d'affilée dans le filet.</p>
+          </div>
+          <div class="carte">
+            <strong>💊 Doliprane / Anti-stress</strong>
+            <p>En cas de double faute de rotation ou d'oubli de temps mort au 24-23.</p>
+          </div>
+          <div class="carte">
+            <strong>🟨 Carton jaune symbolique</strong>
+            <p>À brandir uniquement envers toi-même quand tu cries « JOUUUUE ! » trop fort.</p>
+          </div>
+          <div class="carte">
+            <strong>🩹 Pansement / Strap</strong>
+            <p>Pour les ampoules des joueurs... ou pour réparer ton moral après un block-out.</p>
+          </div>
+        </div>
+      </section>
+
+      <section>
+        <h2 class="section-titre">Règles d'or du coaching</h2>
+        <ul class="liste-conseils">
+          <li><strong>Respirer avant le temps mort :</strong> 3 secondes pour calmer le rythme cardiaque avant de parler.</li>
+          <li><strong>Garder une consigne simple :</strong> « Passe haute, zone 4 » vaut mieux qu'un discours de deux minutes.</li>
+          <li><strong>Célébrer les belles défenses :</strong> même si le point est perdu, l'énergie se construit là.</li>
+        </ul>
+      </section>
+
+      <section class="encadre-urgence">
+        <strong>🚨 En cas de panne sèche totale :</strong> Rappelle-toi que même les plus grands coachs ont déjà confondu la poste 2 et la poste 4. Souffle, souris, et relance l'équipe !
+      </section>
+    </main>
+
+    <footer class="footer">
+      <span>Équipe : [Nom de ton équipe]</span>
+      <span>Saison : [2026-2027]</span>
+    </footer>
+  </article>
+</body>
+</html>
