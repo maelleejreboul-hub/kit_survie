@@ -3,15 +3,19 @@
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-  <title>Kit de survie du coach de volley</title>
+  <title>Kit de Survie du Coach - Édition Spéciale</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Fredoka:wght@500;600;700&family=Nunito:wght@600;700;800&display=swap" rel="stylesheet">
   <style>
     :root {
-      --bleu: #12355b;
-      --jaune: #ffb703;
-      --corail: #fb5607;
-      --fond: #f8fafc;
-      --texte: #1e293b;
-      --bord: #cbd5e1;
+      --bleu-roi: #1d4ed8;
+      --bleu-nuit: #0f172a;
+      --jaune-volley: #facc15;
+      --orange-smash: #f97316;
+      --rose-fun: #ec4899;
+      --menthe: #10b981;
+      --creme: #fffbeb;
     }
 
     * {
@@ -21,210 +25,95 @@
     }
 
     body {
-      font-family: "Segoe UI", Roboto, Helvetica, Arial, sans-serif;
-      background: #e2e8f0;
-      color: var(--texte);
-      padding: 24px;
+      font-family: "Nunito", sans-serif;
+      background-color: #dbeafe;
+      background-image: radial-gradient(#93c5fd 2px, transparent 2px);
+      background-size: 24px 24px;
+      color: var(--bleu-nuit);
+      padding: 24px 16px;
       display: flex;
       justify-content: center;
     }
 
-    .fiche {
+    .affiche {
       width: 100%;
-      max-width: 680px;
-      background: var(--fond);
-      border: 3px solid var(--bleu);
-      border-radius: 16px;
+      max-width: 740px;
+      background: #ffffff;
+      border: 4px solid var(--bleu-nuit);
+      border-radius: 24px;
+      box-shadow: 10px 10px 0px var(--bleu-nuit);
       overflow: hidden;
-      box-shadow: 0 12px 30px rgba(18, 53, 91, 0.15);
-    }
-
-    .header {
-      background: linear-gradient(135deg, var(--bleu), #1d4ed8);
-      color: #ffffff;
-      padding: 22px 26px;
-      border-bottom: 5px solid var(--jaune);
-    }
-
-    .badge {
-      display: inline-block;
-      background: var(--jaune);
-      color: var(--bleu);
-      font-weight: 800;
-      font-size: 0.75rem;
-      text-transform: uppercase;
-      letter-spacing: 0.08em;
-      padding: 4px 10px;
-      border-radius: 999px;
-      margin-bottom: 8px;
-    }
-
-    h1 {
-      font-size: 1.65rem;
-      line-height: 1.2;
-    }
-
-    .sous-titre {
-      margin-top: 6px;
-      font-size: 0.95rem;
-      opacity: 0.9;
-    }
-
-    .contenu {
-      padding: 22px 26px;
-      display: grid;
-      gap: 18px;
-    }
-
-    .section-titre {
-      font-size: 1rem;
-      font-weight: 700;
-      color: var(--bleu);
-      text-transform: uppercase;
-      letter-spacing: 0.04em;
-      margin-bottom: 10px;
-      border-left: 4px solid var(--corail);
-      padding-left: 10px;
-    }
-
-    .grille-items {
-      display: grid;
-      grid-template-columns: repeat(auto-fit, minmax(260px, 1fr));
-      gap: 12px;
-    }
-
-    .carte {
-      background: #ffffff;
-      border: 1px solid var(--bord);
-      border-radius: 12px;
-      padding: 12px 14px;
-    }
-
-    .carte strong {
-      display: block;
-      color: var(--bleu);
-      font-size: 0.98rem;
-      margin-bottom: 4px;
-    }
-
-    .carte p {
-      font-size: 0.88rem;
-      line-height: 1.4;
-      color: #475569;
-    }
-
-    .liste-conseils {
-      list-style: none;
-      display: grid;
-      gap: 8px;
-      background: #ffffff;
-      border: 1px solid var(--bord);
-      border-radius: 12px;
-      padding: 14px 16px;
-    }
-
-    .liste-conseils li {
-      font-size: 0.92rem;
-      line-height: 1.4;
-      padding-left: 20px;
       position: relative;
     }
 
-    .liste-conseils li::before {
-      content: "🏐";
-      position: absolute;
-      left: 0;
-      top: 0;
-      font-size: 0.85rem;
-    }
-
-    .encadre-urgence {
-      background: #fff7ed;
-      border: 2px dashed var(--corail);
-      border-radius: 12px;
-      padding: 14px 16px;
-      font-size: 0.9rem;
-      line-height: 1.45;
-    }
-
-    .encadre-urgence strong {
-      color: var(--corail);
-    }
-
-    .footer {
-      background: #eef2f6;
-      padding: 12px 26px;
-      font-size: 0.82rem;
-      color: #64748b;
+    /* EN-TÊTE FAÇON AFFICHE DE MATCH */
+    .header {
+      background: linear-gradient(125deg, var(--bleu-roi) 0%, #2563eb 60%, var(--orange-smash) 100%);
+      color: #ffffff;
+      padding: 26px 28px;
+      border-bottom: 4px solid var(--bleu-nuit);
       display: flex;
+      align-items: center;
       justify-content: space-between;
+      gap: 20px;
       flex-wrap: wrap;
-      gap: 8px;
-      border-top: 1px solid var(--bord);
+      position: relative;
     }
 
-    @media print {
-      body {
-        background: #ffffff;
-        padding: 0;
-      }
-      .fiche {
-        box-shadow: none;
-        max-width: 100%;
-        border-radius: 10px;
-      }
+    .header-gauche {
+      flex: 1;
+      min-width: 250px;
     }
-  </style>
-</head>
-<body>
-  <article class="fiche">
-    <header class="header">
-      <span class="badge">Protocole d'urgence au bord du terrain</span>
-      <h1>Kit de survie du coach de volley</h1>
-      <p class="sous-titre">À ouvrir en cas de 5ᵉ set serré, de réception flottante ou d'arbitrage « créatif ».</p>
-    </header>
 
-    <main class="contenu">
-      <section>
-        <h2 class="section-titre">Mode d'emploi du contenu</h2>
-        <div class="grille-items">
-          <div class="carte">
-            <strong>🍬 Sucres rapides / Bonbons</strong>
-            <p>À consommer quand l'équipe rate trois services d'affilée dans le filet.</p>
-          </div>
-          <div class="carte">
-            <strong>💊 Doliprane / Anti-stress</strong>
-            <p>En cas de double faute de rotation ou d'oubli de temps mort au 24-23.</p>
-          </div>
-          <div class="carte">
-            <strong>🟨 Carton jaune symbolique</strong>
-            <p>À brandir uniquement envers toi-même quand tu cries « JOUUUUE ! » trop fort.</p>
-          </div>
-          <div class="carte">
-            <strong>🩹 Pansement / Strap</strong>
-            <p>Pour les ampoules des joueurs... ou pour réparer ton moral après un block-out.</p>
-          </div>
-        </div>
-      </section>
+    .sticker-top {
+      display: inline-block;
+      background: var(--jaune-volley);
+      color: var(--bleu-nuit);
+      font-family: "Fredoka", sans-serif;
+      font-weight: 700;
+      font-size: 0.82rem;
+      text-transform: uppercase;
+      padding: 5px 14px;
+      border: 2.5px solid var(--bleu-nuit);
+      border-radius: 999px;
+      box-shadow: 3px 3px 0px var(--bleu-nuit);
+      transform: rotate(-2deg);
+      margin-bottom: 10px;
+    }
 
-      <section>
-        <h2 class="section-titre">Règles d'or du coaching</h2>
-        <ul class="liste-conseils">
-          <li><strong>Respirer avant le temps mort :</strong> 3 secondes pour calmer le rythme cardiaque avant de parler.</li>
-          <li><strong>Garder une consigne simple :</strong> « Passe haute, zone 4 » vaut mieux qu'un discours de deux minutes.</li>
-          <li><strong>Célébrer les belles défenses :</strong> même si le point est perdu, l'énergie se construit là.</li>
-        </ul>
-      </section>
+    h1 {
+      font-family: "Fredoka", sans-serif;
+      font-size: 2rem;
+      line-height: 1.1;
+      text-shadow: 3px 3px 0px var(--bleu-nuit);
+      letter-spacing: 0.01em;
+    }
 
-      <section class="encadre-urgence">
-        <strong>🚨 En cas de panne sèche totale :</strong> Rappelle-toi que même les plus grands coachs ont déjà confondu la poste 2 et la poste 4. Souffle, souris, et relance l'équipe !
-      </section>
-    </main>
+    .sous-titre {
+      margin-top: 8px;
+      font-size: 0.96rem;
+      font-weight: 700;
+      background: rgba(15, 23, 42, 0.28);
+      padding: 6px 12px;
+      border-radius: 10px;
+      display: inline-block;
+    }
 
-    <footer class="footer">
-      <span>Équipe : [Nom de ton équipe]</span>
-      <span>Saison : [2026-2027]</span>
-    </footer>
-  </article>
-</body>
-</html>
+    /* PHOTO DU COACH FAÇON VIGNETTE PANINI */
+    .cadre-coach {
+      background: var(--jaune-volley);
+      padding: 8px;
+      border: 3px solid var(--bleu-nuit);
+      border-radius: 18px;
+      box-shadow: 5px 5px 0px var(--bleu-nuit);
+      transform: rotate(3deg);
+      text-align: center;
+      flex-shrink: 0;
+    }
+
+    .cadre-coach img {
+      width: 105px;
+      height: 105px;
+      object-fit: cover;
+      border-radius: 12px;
+      border:
