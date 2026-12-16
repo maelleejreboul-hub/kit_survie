@@ -3,7 +3,7 @@
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-  <title>Kit de Survie du Coach - Édition Spéciale</title>
+  <title>Kit de Survie du Coach - Équipe Théo</title>
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
   <link href="https://fonts.googleapis.com/css2?family=Fredoka:wght@500;600;700&family=Nunito:wght@600;700;800&display=swap" rel="stylesheet">
@@ -43,26 +43,13 @@
       border-radius: 24px;
       box-shadow: 10px 10px 0px var(--bleu-nuit);
       overflow: hidden;
-      position: relative;
     }
 
-    /* EN-TÊTE FAÇON AFFICHE DE MATCH */
     .header {
       background: linear-gradient(125deg, var(--bleu-roi) 0%, #2563eb 60%, var(--orange-smash) 100%);
       color: #ffffff;
       padding: 26px 28px;
       border-bottom: 4px solid var(--bleu-nuit);
-      display: flex;
-      align-items: center;
-      justify-content: space-between;
-      gap: 20px;
-      flex-wrap: wrap;
-      position: relative;
-    }
-
-    .header-gauche {
-      flex: 1;
-      min-width: 250px;
     }
 
     .sticker-top {
@@ -86,7 +73,6 @@
       font-size: 2rem;
       line-height: 1.1;
       text-shadow: 3px 3px 0px var(--bleu-nuit);
-      letter-spacing: 0.01em;
     }
 
     .sous-titre {
@@ -99,21 +85,274 @@
       display: inline-block;
     }
 
-    /* PHOTO DU COACH FAÇON VIGNETTE PANINI */
-    .cadre-coach {
+    .contenu {
+      padding: 24px 28px;
+      display: grid;
+      gap: 22px;
+    }
+
+    .titre-section {
+      font-family: "Fredoka", sans-serif;
+      font-size: 1.2rem;
+      color: var(--bleu-nuit);
+      display: inline-flex;
+      align-items: center;
+      gap: 8px;
       background: var(--jaune-volley);
-      padding: 8px;
+      padding: 5px 16px;
       border: 3px solid var(--bleu-nuit);
-      border-radius: 18px;
-      box-shadow: 5px 5px 0px var(--bleu-nuit);
-      transform: rotate(3deg);
-      text-align: center;
+      border-radius: 12px;
+      box-shadow: 4px 4px 0px var(--bleu-nuit);
+      margin-bottom: 14px;
+    }
+
+    .grille-kit {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(280px, 1fr));
+      gap: 14px;
+    }
+
+    .carte-objet {
+      background: var(--creme);
+      border: 3px solid var(--bleu-nuit);
+      border-radius: 16px;
+      padding: 14px;
+      box-shadow: 4px 4px 0px var(--bleu-nuit);
+      display: flex;
+      align-items: center;
+      gap: 12px;
+    }
+
+    .carte-objet:nth-child(even) {
+      background: #eff6ff;
+    }
+
+    .icone-objet {
+      font-size: 2rem;
+      width: 54px;
+      height: 54px;
+      display: grid;
+      place-items: center;
+      background: #ffffff;
+      border: 2.5px solid var(--bleu-nuit);
+      border-radius: 12px;
       flex-shrink: 0;
     }
 
-    .cadre-coach img {
-      width: 105px;
-      height: 105px;
+    .carte-objet h3 {
+      font-family: "Fredoka", sans-serif;
+      font-size: 1.02rem;
+      color: var(--bleu-roi);
+      margin-bottom: 3px;
+    }
+
+    .carte-objet p {
+      font-size: 0.87rem;
+      line-height: 1.35;
+      color: #334155;
+      font-weight: 600;
+    }
+
+    .zone-souvenir {
+      display: grid;
+      grid-template-columns: 1.15fr 0.85fr;
+      gap: 18px;
+      align-items: center;
+    }
+
+    @media (max-width: 620px) {
+      .zone-souvenir {
+        grid-template-columns: 1fr;
+      }
+    }
+
+    .polaroid {
+      background: #ffffff;
+      padding: 10px 10px 14px 10px;
+      border: 3px solid var(--bleu-nuit);
+      border-radius: 14px;
+      box-shadow: 6px 6px 0px var(--orange-smash);
+      transform: rotate(-1.5deg);
+    }
+
+    .polaroid img {
+      width: 100%;
+      max-height: 240px;
       object-fit: cover;
-      border-radius: 12px;
-      border:
+      border-radius: 8px;
+      border: 2px solid var(--bleu-nuit);
+      display: block;
+      background: #f1f5f9;
+    }
+
+    .polaroid figcaption {
+      font-family: "Fredoka", sans-serif;
+      text-align: center;
+      font-size: 0.9rem;
+      margin-top: 8px;
+      color: var(--bleu-nuit);
+    }
+
+    .regles-banc {
+      background: #ecfdf5;
+      border: 3px solid var(--bleu-nuit);
+      border-radius: 16px;
+      padding: 14px 16px;
+      box-shadow: 4px 4px 0px var(--menthe);
+    }
+
+    .regles-banc h3 {
+      font-family: "Fredoka", sans-serif;
+      font-size: 1.05rem;
+      margin-bottom: 8px;
+      color: #065f46;
+    }
+
+    .regles-banc ul {
+      list-style: none;
+      display: grid;
+      gap: 8px;
+    }
+
+    .regles-banc li {
+      font-size: 0.88rem;
+      font-weight: 700;
+      line-height: 1.35;
+      padding-left: 24px;
+      position: relative;
+    }
+
+    .regles-banc li::before {
+      content: "🏐";
+      position: absolute;
+      left: 0;
+      top: 0;
+    }
+
+    .alerte-rouge {
+      background: #fff1f2;
+      border: 3px dashed var(--rose-fun);
+      border-radius: 16px;
+      padding: 14px 18px;
+      display: flex;
+      align-items: center;
+      gap: 14px;
+    }
+
+    .alerte-icone {
+      font-size: 2rem;
+      flex-shrink: 0;
+    }
+
+    .alerte-rouge p {
+      font-size: 0.9rem;
+      font-weight: 700;
+      line-height: 1.4;
+      color: #881337;
+    }
+
+    .footer {
+      background: var(--bleu-nuit);
+      color: #ffffff;
+      padding: 14px 28px;
+      font-family: "Fredoka", sans-serif;
+      font-size: 0.88rem;
+      display: flex;
+      justify-content: space-between;
+      flex-wrap: wrap;
+      gap: 8px;
+    }
+
+    .footer span {
+      color: var(--jaune-volley);
+    }
+
+    @media print {
+      body {
+        background: #ffffff;
+        padding: 0;
+      }
+      .affiche {
+        box-shadow: none;
+        max-width: 100%;
+      }
+    }
+  </style>
+</head>
+<body>
+  <article class="affiche">
+    <header class="header">
+      <span class="sticker-top">⚡ Édition Limitée • Banc de Touche</span>
+      <h1>KIT DE SURVIE DU COACH</h1>
+      <p class="sous-titre">À dégainer en cas de 5ᵉ set à 14-14 ou d'arbitre myope !</p>
+    </header>
+
+    <main class="contenu">
+      <section>
+        <h2 class="titre-section">🎒 Dans ta trousse d'urgence</h2>
+        <div class="grille-kit">
+          <div class="carte-objet">
+            <div class="icone-objet">🍬</div>
+            <div>
+              <h3>Carburant anti-nerfs</h3>
+              <p>1 bonbon obligatoire après chaque service dans le filet.</p>
+            </div>
+          </div>
+
+          <div class="carte-objet">
+            <div class="icone-objet">💊</div>
+            <div>
+              <h3>Pilule « Zen Attitude »</h3>
+              <p>À prendre quand l'équipe oublie qui est au poste 3 sur la rotation.</p>
+            </div>
+          </div>
+
+          <div class="carte-objet">
+            <div class="icone-objet">🟨</div>
+            <div>
+              <h3>Carton jaune perso</h3>
+              <p>À te mettre toi-même si tu cries « JOUUUUE ! » trop fort.</p>
+            </div>
+          </div>
+
+          <div class="carte-objet">
+            <div class="icone-objet">🩹</div>
+            <div>
+              <h3>Strap & Réconfort</h3>
+              <p>Pour les doigts retournés au bloc... ou pour réparer ton moral.</p>
+            </div>
+          </div>
+        </div>
+      </section>
+
+      <section class="zone-souvenir">
+        <figure class="polaroid">
+          <img src="equipetheo.jpeg" alt="Photo de l'équipe de Théo" />
+          <figcaption>L'équipe de Théo — toujours là même en 5ᵉ set ❤️</figcaption>
+        </figure>
+
+        <div class="regles-banc">
+          <h3>📋 Les 3 commandements du banc</h3>
+          <ul>
+            <li>Respirer 3 secondes avant de demander un temps mort.</li>
+            <li>Toujours croire à la remontada, même à 18-24.</li>
+            <li>Se rappeler que c'est nous ton équipe préférée !</li>
+          </ul>
+        </div>
+      </section>
+
+      <section class="alerte-rouge">
+        <div class="alerte-icone">🚨</div>
+        <p>
+          <strong>ALERTE ROUGE :</strong> Si plus rien ne marche, souris, tape dans tes mains et crie « ON LÂCHE RIEN ! ».
+        </p>
+      </section>
+    </main>
+
+    <footer class="footer">
+      <div>Équipe : <span>Équipe Théo</span></div>
+      <div>Saison : <span>2026-2027</span></div>
+    </footer>
+  </article>
+</body>
+</html>
